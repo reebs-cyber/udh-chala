@@ -1,0 +1,42 @@
+#where-to-fly{--line:#153c4033;--paper:#fffef9;--sub:#4a6365;--accent:#fb6335;scroll-margin-top:22px;padding:14px 0 20px}
+.neon #where-to-fly{--line:#38516b;--paper:#101e35;--sub:#c0d0e5;--accent:var(--ice,#77deff)}
+.rideHeader,.rideButtons,.rideProgress,.rideInfo,.rideNumbers{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.rideHeader{align-items:flex-end;margin-bottom:24px}
+#rideHeading{margin:12px 0 0;font:normal clamp(38px,4.3vw,62px)/1 Georgia;letter-spacing:-.055em}
+.rideButtons{gap:9px}
+.rideButtons button{display:grid;place-items:center;width:48px;height:48px;background:var(--accent);color:#08252c;border:1px solid transparent;border-radius:50%;cursor:pointer;font:25px/1 Arial}
+.rideButtons button:disabled{background:transparent;color:inherit;border-color:var(--line);opacity:.55;cursor:default}
+#rideTrack{--gap:18px;display:flex;position:relative;gap:var(--gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 9px}
+#rideTrack::-webkit-scrollbar{display:none}
+.ride{scroll-snap-align:start;flex:0 0 calc((100% - 3 * var(--gap))/3.14);min-width:0;border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.ridePhoto{position:relative;isolation:isolate;overflow:hidden;background:#133c43;aspect-ratio:1.12;color:white}
+.ridePhoto img,.ridePhoto:after{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2;transition:transform .5s ease}
+.ridePhoto:after{content:'';z-index:-1;background:linear-gradient(180deg,#00101929,transparent 28%,#01192329 46%,#021721ed)}
+.rideKind{position:absolute;top:16px;left:16px;border-radius:30px;background:#06232be8;color:white;font:bold 12px Arial;padding:8px 12px}
+.rideKind:before{content:'';display:inline-block;background:#60efa3;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.rideKind.powered:before{background:#ff8546}
+.rideCaption{position:absolute;bottom:20px;left:20px;right:15px}
+.rideCaption span{font:700 11px Arial;text-transform:uppercase;letter-spacing:.14em;color:#effaf6}
+#rideTrack h3{font:normal clamp(26px,2.3vw,36px)/1.05 Georgia;letter-spacing:-.04em;margin:6px 0 0;color:white;text-wrap:balance}
+.rideBody{padding:18px 19px 15px;display:flex;flex-direction:column;flex:1}
+.rideNumbers{align-items:flex-start;color:var(--sub);font-size:12px;flex:1}
+.rideNumbers b{display:block;color:#102e33;margin-top:6px;font-size:clamp(16px,1.22vw,20px);line-height:1.22}
+.neon .rideNumbers b{color:white}
+.rideNumbers span{font-size:22px;align-self:center}
+.rideMeta{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;font-size:12px;line-height:1.35;color:var(--sub)}
+.rideProgress{margin-top:17px;font-weight:bold;font-size:14px}
+.rideProgress span{height:4px;flex:1;background:var(--line);border-radius:4px}
+.rideProgress i{display:block;background:var(--accent);height:100%;border-radius:inherit}
+.rideInfo{margin-top:20px;color:var(--sub);font-size:13px;line-height:1.5}
+.rideInfo a{text-decoration:underline;white-space:nowrap}
+#where-to-fly :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#rideTrack .ride:focus-visible{outline-offset:-4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.ride:hover img{transform:scale(1.06)}}
+@media(max-width:1000px){.ride{flex-basis:calc((100% - 36px)/2.14)}}
+@media(max-width:690px){#rideTrack{--gap:13px}.ride{flex-basis:86%}.rideHeader{margin-bottom:14px;gap:5px}.rideButtons button{width:40px;height:40px}.rideButtons{gap:5px}.rideProgress{font-size:13px;gap:10px}.rideInfo{align-items:start;flex-direction:column;gap:8px}.rideBody{padding:15px}.ridePhoto{aspect-ratio:1.02}#rideHeading{font-size:clamp(31px,9.8vw,45px)}.rideHeader small{font-size:10px;letter-spacing:.13em}.rideNumbers{gap:6px}}
+#where-to-fly .rideButtons button{padding:0;display:flex;align-items:center;justify-content:center;line-height:1}
+.rideButtons svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none}
+.rideMeta{display:flex;flex-direction:column;gap:5px}
+.rideMeta strong{font-size:14px;line-height:1.2;color:#173939}
+.neon .rideMeta strong{color:#eaf6ff}
+#where-to-fly{padding-inline:6px}

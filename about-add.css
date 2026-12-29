@@ -1,0 +1,8 @@
+.aboutStory .reading{margin:32px 0 0;border-block:1px solid var(--rule);padding:28px 0}
+.aboutStory .reading h2,.aboutStory .notice h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px}
+.reading .legendRow{display:flex;gap:14px 30px;flex-wrap:wrap;margin:20px 0;font-weight:bold}
+.legendRow span{display:flex;gap:11px;align-items:center}
+.legendRow span:before{content:'';width:13px;height:13px;border-radius:50%;background:#27c277;box-shadow:0 0 0 4px #28bd762b}
+.legendRow span+span:before{background:#ff783b;box-shadow:0 0 0 4px #ff783b30}
+.reading a{display:inline-block;margin-top:16px;color:var(--storyAccent);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.aboutStory .notice{padding:28px 0}
