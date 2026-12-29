@@ -1,6 +1,10 @@
 # UDH CHALA
 
-An interactive atlas and directory for paragliding and paramotoring in India. This is a static site. It needs no build step, API keys or server-side code.
+An interactive atlas and directory for paragliding and paramotoring in India.
+
+**[Explore the live website](https://reebs-cyber.github.io/udh-chala/index.html)** · [Before you fly: verification and planning guide](https://reebs-cyber.github.io/udh-chala/safety.html)
+
+ This is a static site. It needs no build step, API keys or server-side code.
 
 ## Publish with GitHub Pages
 
@@ -18,6 +22,7 @@ An interactive atlas and directory for paragliding and paramotoring in India. Th
 - `index.html` includes the animated homepage and 22 passenger cards. The theme button switches between daylight and neon. Both themes are in the same site.
 - `atlas.html`, `training.html`, `about.html`, `flights.html`, `operators.html`, `guide.html` and `site.html` share the directory and navigation.
 - `data.js` holds the public listings. Keep the CSV exports and carousel photo IDs in sync when updating the directory.
+- `safety.html` is an independent source-linked guide to pilot and school verification, including a traveller checklist. Official resource links are not endorsements or safety guarantees.
 - `training.mp4` is the silent training video. Keep it in the root folder.
 - Research entries do not establish passenger availability. Check with providers before travelling or paying. Never add private call records to the public repository.
 
