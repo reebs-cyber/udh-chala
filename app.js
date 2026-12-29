@@ -80,6 +80,18 @@ const byFee=(a,b)=>(a[6]||Infinity)-(b[6]||Infinity)
 const courseCheck='Published course details'
 const courseCaution='Confirm the site, dates and total cost. Permissions and availability are unverified. “--” means unknown.'
 const courseMatches=(r,terms,state,extra='')=>(!state||r[2].split(' / ').includes(state))&&terms.every(w=>[...r.slice(1,5),extra].join(' ').toLowerCase().replace(/[-–·,]/g,' ').includes(w))
+function suggestEdit(row){
+ const school=Array.isArray(row)
+ const title=school?row[3]+' · '+row[1]+' · '+row[4]:row.name+' · '+row.state+(row.provider?' · '+row.provider:'')
+ const path=school?'training.html#school'+row[11]:'site.html?id='+row.i
+ const repo='https://github.com/reebs-cyber/udh-chala'
+ const issue=new URL(repo+'/issues/new')
+ issue.searchParams.set('title','Correction: '+title)
+ issue.searchParams.set('body',title+'\nhttps://reebs-cyber.github.io/udh-chala/'+path+'\n\nWhat should change?\n\nCorrect information:\n\nPublic source or date checked:\n\nPlease include only public business details.')
+ // data.js keeps one entry per line. Derive offsets from the preceding arrays.
+ const line=school?2+trainingPlaces.indexOf(row):records.includes(row)?5+trainingPlaces.length+records.indexOf(row):regionalPlaces.includes(row)?8+trainingPlaces.length+records.length+regionalPlaces.indexOf(row):14+trainingPlaces.length+records.length+regionalPlaces.length+powerExtras.indexOf(row)
+ return `<details class="suggestEdit"><summary>Suggest an edit</summary><p>Suggestions are public and require a GitHub account. Share only public business information. Changes are reviewed before publication.</p><a target="_blank" rel="noopener" href="${issue.href.replaceAll('&','&amp;')}">Send a correction ↗</a><p>Familiar with GitHub? <a target="_blank" rel="noopener" href="${repo}/blob/main/data.js#L${line}">View the listing on GitHub ↗</a> and use the pencil to propose a change by pull request.</p></details>`
+}
 function courseCard(r){
  const [id,area,region,name,course,time,cost,phone,note,url,kind,key,priceLabel='']=r
  const whatsapp=kind==='wa'||['new317','new273'].includes(key)
@@ -92,7 +104,7 @@ function courseCard(r){
   <div class="local">${locationLink}</div><h2>${name}</h2>
   <strong>${course}</strong>
   <dl><div><dt>Duration</dt><dd>${time}</dd></div><div><dt>Listed fee</dt><dd>${amount}</dd></div></dl>
-  <div class="actions"><a target="_blank" rel="noopener" aria-label="${name} course website" href="${url}">Course ↗</a><a href="${whatsapp?'https://wa.me/91':'tel:+91'}${phone}">${whatsapp?'WhatsApp ':'Call '}+91 ${phone.slice(0,5)} ${phone.slice(5)}</a>${socialLink(r[13])}</div></article>`
+  <div class="actions"><a target="_blank" rel="noopener" aria-label="${name} course website" href="${url}">Course ↗</a><a href="${whatsapp?'https://wa.me/91':'tel:+91'}${phone}">${whatsapp?'WhatsApp ':'Call '}+91 ${phone.slice(0,5)} ${phone.slice(5)}</a>${socialLink(r[13])}</div>${suggestEdit(r)}</article>`
 }
 // Training area IDs have a separate namespace. Only link known shared areas.
 const courses=Object.fromEntries(courseAreas.filter(a=>[0,2,10,11,37,197].includes(a.i)).map(a=>[a.i,a]))
@@ -208,7 +220,7 @@ function detail(d){
  ${courses[d.i]?`<a class="source" href="atlas.html?mode=learn&area=${d.i}">Compare local courses →</a>`:''}`
 }
 let hero='<section class="hero"><div id="art">'+panorama()+'</div>'+header+'<div class="intro"><small>India’s paragliding atlas</small><h1>Fly <em>India.</em></h1>'+button('atlas.html','Explore Map')+'<a class="learn" href="training.html">Learn to Fly ↗</a></div><div class="strip"><div><small>Featured flying area</small><a id="feature"></a></div><div class="controls"><span id="count"></span><button aria-label="Previous flying area">←</button><button aria-label="Next flying area">→</button></div></div></section>'
-const content=page==='atlas'?radarMarkup:one?detail(dest):page==='training'?lessons:page==='guide'?guide:page==='about'?about:browse
+const content=page==='atlas'?radarMarkup:one?detail(dest)+(dest?suggestEdit(dest):""):page==='training'?lessons:page==='guide'?guide:page==='about'?about:browse
 document.body.dataset.page=page
 document.body.innerHTML=(home?hero+highlights:header+'<main>'+content+'</main>')+footer
 document.title=(home?'Paragliding in India':page==='about'?'About Us':one?dest?.name||'Flight':pages[page]||({guide:'First Time Flying?',operators:'Operators',flights:'Where to Fly'})[page])+' · UDH CHALA'
