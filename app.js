@@ -98,7 +98,6 @@ const schoolReferences={
  'Nirvana Adventures':{aci:'nirvana-adventures'},
  'Indus Paragliding':{aci:'indus-paragliding',pai:'https://indusparagliding.in/about-indus-paragliding/'},
  'OrangeLife Paragliding':{aci:'orange-life'},
- 'Paragliding Bawas':{aci:'paragliding-bawas'},
  'PG Gurukul':{aci:'pg-gurukul'},
  'Paragliding Mantra':{pai:'https://www.paraglidingmantra.com/our-team'}
 }
@@ -109,7 +108,7 @@ function schoolReference(name){
 }
 function courseCard(r){
  const [id,area,region,name,course,time,cost,phone,note,url,kind,key,priceLabel='']=r
- const whatsapp=kind==='wa'||['new317','new273'].includes(key)
+ const whatsapp=kind==='wa'||key==='new317'
  const pin=courseAreas.find(d=>d.rows.includes(r))
  const areaLink=pin?.i??'other'
  const amount=cost?(priceLabel==='From'?'From ':'')+'₹'+cost.toLocaleString('en-IN')+(priceLabel&&priceLabel!=='From'?' '+priceLabel:''):'--'
