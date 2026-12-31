@@ -79,7 +79,7 @@ const courseStates=[...new Set(trainingPlaces.flatMap(r=>r[2].split(' / ')))].so
 const byFee=(a,b)=>(a[6]||Infinity)-(b[6]||Infinity)
 const courseCheck='Published course details'
 const courseCaution='Confirm the site, dates and total cost. Permissions and availability are unverified. “--” means unknown.'
-const courseMatches=(r,terms,state,extra='')=>(!state||r[2].split(' / ').includes(state))&&terms.every(w=>[...r.slice(1,5),extra].join(' ').toLowerCase().replace(/[-–·,]/g,' ').includes(w))
+const courseMatches=(r,terms,state,extra='')=>(!state||r[2].split(' / ').includes(state))&&terms.every(w=>[...r.slice(1,5),extra,r[11]==='new273'?'alibag kanakeshwar hill':''].join(' ').toLowerCase().replace(/[-–·,]/g,' ').includes(w.replace(/[.!?。]+$/g,'')))
 function suggestEdit(row){
  const school=Array.isArray(row)
  const title=school?row[3]+' · '+row[1]+' · '+row[4]:row.name+' · '+row.state+(row.provider?' · '+row.provider:'')
