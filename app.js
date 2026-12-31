@@ -67,7 +67,7 @@ function browseNow(){
 const trainingPins=[
  [2,'Kamshet',73.55,18.76],[0,'Bir Billing',76.72,32.04],[11,'Manali',77.19,32.24],
  [37,'Dobhi'],[10,'Kotabagh'],[197,'Dharamshala',76.32,32.22],[3,'Vagamon',76.9,9.68,'Idukki'],
- [500,'Alibaug',72.87,18.64,'Raigad'],[501,'Querim',73.69,15.72,'North Goa'],
+ [500,'Kankeshwar Hill, Alibaug',72.87,18.64,'Raigad'],[501,'Querim',73.69,15.72,'North Goa'],
  [502,'Bengaluru area',77.59,12.97,'Bengaluru Urban'],[503,'Seppa',93.02,27.32,'East Kameng']
 ]
 const courseAreas=trainingPins.map(([i,name,x,y,district])=>{
@@ -94,6 +94,7 @@ function suggestEdit(row){
 }
 // Source-backed facts, not a safety endorsement. School and pilot approvals are separate.
 const schoolReferences={
+ 'Paragliding Bawas':{aci:'paragliding-bawas'},
  'Temple Pilots':{aci:'temple-pilots'},
  'Nirvana Adventures':{aci:'nirvana-adventures'},
  'Indus Paragliding':{aci:'indus-paragliding',pai:'https://indusparagliding.in/about-indus-paragliding/'},
@@ -103,12 +104,13 @@ const schoolReferences={
 }
 function schoolReference(name){
  const ref=schoolReferences[name]
+ if(name==='Paragliding Bawas')return '<p class="trustNote"><a href="https://aeroclubofindia.com/accredited-schools/paragliding-bawas" target="_blank" rel="noopener noreferrer">Aero Club of India affiliate school ↗</a></p>'
  if(!ref)return '<p class="trustNote">Credential information not independently checked. <a href="safety.html">How to verify ↗</a></p>'
  return '<p class="trustNote">'+(ref.aci?'<a href="https://aeroclubofindia.com/accredited-schools/'+ref.aci+'" target="_blank" rel="noopener noreferrer">ACI listed school ↗</a>':'')+(ref.pai?(ref.aci?' · ':'')+'<a href="'+ref.pai+'" target="_blank" rel="noopener noreferrer">PAI affiliation reported by school ↗</a>':'')+'<br>Source checked 29 Dec 2026. Confirm current status and course scope.</p>'
 }
 function courseCard(r){
  const [id,area,region,name,course,time,cost,phone,note,url,kind,key,priceLabel='']=r
- const whatsapp=kind==='wa'||key==='new317'
+ const whatsapp=kind==='wa'||['new317','new273'].includes(key)
  const pin=courseAreas.find(d=>d.rows.includes(r))
  const areaLink=pin?.i??'other'
  const amount=cost?(priceLabel==='From'?'From ':'')+'₹'+cost.toLocaleString('en-IN')+(priceLabel&&priceLabel!=='From'?' '+priceLabel:''):'--'
@@ -117,7 +119,7 @@ function courseCard(r){
  return `<article class="schoolCard" id="school${key}">
   <div class="local">${locationLink}</div><h2>${name}</h2>
   <strong>${course}</strong>${schoolReference(name)}
-  <dl><div><dt>Duration</dt><dd>${time}</dd></div><div><dt>Listed fee</dt><dd>${amount}</dd></div></dl>
+  <dl><div><dt>Duration</dt><dd>${time}</dd></div>${key==='new273'?'':'<div><dt>Listed fee</dt><dd>'+amount+'</dd></div>'}</dl>
   <div class="actions"><a target="_blank" rel="noopener" aria-label="${name} course website" href="${url}">Course ↗</a><a href="${whatsapp?'https://wa.me/91':'tel:+91'}${phone}">${whatsapp?'WhatsApp ':'Call '}+91 ${phone.slice(0,5)} ${phone.slice(5)}</a>${socialLink(r[13])}</div>${suggestEdit(r)}</article>`
 }
 // Training area IDs have a separate namespace. Only link known shared areas.
